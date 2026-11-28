@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("js");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostShop | Acessórios online</title>
+  <meta name="description" content="Acessórios para o dia a dia na loja online GhostShop.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <!-- A ordem importa: variáveis, base, componentes, seções -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="brand" href="#inicio">
+        <img src="assets/img/logo.svg" alt="" width="36" height="36">
+        <span>Ghost<strong>Shop</strong></span>
+      </a>
+      <button class="btn btn--ghost cart-open" id="cart-open" type="button">Carrinho (<span id="cart-count">0</span>)</button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="#produtos">Produtos</a>
+        <a href="#como-comprar">Como comprar</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="btn btn--primary" href="#contato">Fale conosco</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div>
+          <p class="eyebrow">Loja de acessórios</p>
+          <h1>Detalhes que <span class="highlight">completam</span> seu estilo.</h1>
+          <p class="lead">Bolsas, relógios, óculos, bijuterias e itens úteis para o dia a dia.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#produtos">Ver produtos</a>
+            <a class="btn btn--ghost" href="#como-comprar">Como comprar</a>
+          </div>
+        </div>
+        <img class="hero__art" src="assets/img/hero.svg" alt="Fantasma sorridente flutuando, mascote da GhostShop" width="480" height="440">
+      </div>
+    </section>
+
+    <!-- ===== PRODUTOS (a lista fica em js/shop.js) ===== -->
+    <section class="section" id="produtos">
+      <div class="container">
+        <h2>Nossos produtos</h2>
+        <p class="section__intro">Escolha uma categoria e monte seu pedido.</p>
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
+        <div class="cards" id="products"></div>
+        <noscript><p>Ative o JavaScript para ver os produtos.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== COMO COMPRAR ===== -->
+    <section class="section section--alt" id="como-comprar">
+      <div class="container">
+        <h2>Como comprar</h2>
+        <ol class="steps">
+          <li><h3>Escolha</h3><p>Adicione os produtos ao carrinho.</p></li>
+          <li><h3>Envie o pedido</h3><p>Preencha seus dados. Vamos confirmar frete, prazo e pagamento.</p></li>
+          <li><h3>Receba em casa</h3><p>Após a confirmação, o fornecedor parceiro faz o envio.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== DÚVIDAS (details funciona sem JavaScript) ===== -->
+    <section class="section section--alt" id="duvidas">
+      <div class="container narrow">
+        <h2>Dúvidas frequentes</h2>
+        <details><summary>Qual é o prazo de entrega?</summary><p>Depende do produto e do seu endereço. Informamos o prazo antes do pagamento.</p></details>
+        <details><summary>Quem envia o meu pedido?</summary><p>Um fornecedor parceiro faz o envio. O atendimento continua com a nossa loja.</p></details>
+        <details><summary>Posso desistir da compra?</summary><p>Sim. Em compras online, você tem 7 dias após o recebimento para desistir.</p></details>
+      </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section class="section" id="contato">
+      <div class="container narrow">
+        <h2>Pedido e contato</h2>
+        <p class="section__intro">Todos os campos são obrigatórios.</p>
+        <form class="form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro">
+            <p class="error" id="nome-erro"></p>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-erro">
+            <p class="error" id="email-erro"></p>
+          </div>
+          <div class="field">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" maxlength="1000" required aria-describedby="mensagem-erro contador"></textarea>
+            <p class="hint" id="contador">0/1000</p>
+            <p class="error" id="mensagem-erro"></p>
+          </div>
+          <button class="btn btn--primary" type="submit">Enviar</button>
+          <p class="form__status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== RODAPÉ (contatos fictícios: troque aqui) ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand" href="#inicio"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>Ghost<strong>Shop</strong></span></a>
+        <p>Acessórios para o seu dia a dia.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h2>Navegação</h2>
+        <a href="#produtos">Produtos</a>
+        <a href="#como-comprar">Como comprar</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <address>
+        <h2>Contato</h2>
+        <a href="mailto:contato@ghostshop.example">contato@ghostshop.example</a>
+        <span>(00) 00000-0000</span>
+        <span>Rua Exemplo, 123, Cidade Fictícia</span>
+      </address>
+      <div>
+        <h2>Redes</h2>
+        <span>Instagram: @ghostshop.exemplo</span>
+        <span>LinkedIn: GhostShop Exemplo</span>
+      </div>
+    </div>
+    <p class="container footer__copy">© <span id="year">2026</span> GhostShop. Site demonstrativo.</p>
+  </footer>
+
+  <!-- ===== CARRINHO ===== -->
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <h2 id="cart-title">Seu carrinho</h2>
+    <ul id="cart-items"></ul>
+    <p class="cart__total">Total (sem frete): <strong id="cart-total"></strong></p>
+    <div class="actions">
+      <button class="btn btn--primary" id="cart-checkout" type="button">Continuar pedido</button>
+      <button class="btn btn--ghost" id="cart-close" type="button">Fechar</button>
+    </div>
+  </dialog>
+  <p class="sr-only" id="cart-status" aria-live="polite"></p>
+
+  <a class="to-top" id="to-top" href="#inicio" aria-label="Voltar ao topo">↑</a>
+
+  <script src="js/menu.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
